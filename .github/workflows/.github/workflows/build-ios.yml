@@ -1,0 +1,29 @@
+name: Build CXPlayer
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Unzip project
+        run: unzip "超幸运-内置音频版-工程.zip"
+
+      - name: Build
+        run: |
+          xcodebuild -scheme CXPlayer -configuration Release archive -archivePath build/CXPlayer.xcarchive
+
+      - name: Export ipa
+        run: |
+          xcodebuild -exportArchive -archivePath build/CXPlayer.xcarchive -exportPath ./output -exportOptionsPlist export.plist
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: CXPlayer-ipa
+          path: ./output/*.ipa
