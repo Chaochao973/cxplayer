@@ -1,0 +1,12 @@
+name: Build CXPlayer iOS
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip "超幸运-内置音频版-工程.zip"
