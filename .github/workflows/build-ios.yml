@@ -12,16 +12,22 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Before unzip list
-        run: ls -la
+      - name: Debug list all files
+        run: |
+          git log --oneline -1
+          echo "=== 全部文件 ==="
+          ls -laR
 
       - name: Unzip project
         run: |
           ZIPFILE="./Project.zip"
-          echo "ZIP = $ZIPFILE"
-          # -o 覆盖，-d . 解压到当前目录
+          echo "ZIPFILE = $ZIPFILE"
+          if [ ! -f "$ZIPFILE" ]; then
+            echo "ERROR: $ZIPFILE 不存在"
+            exit 1
+          fi
           unzip -o "$ZIPFILE" -d .
-          echo "===== After unzip tree ====="
+          echo "===== 解压后 ====="
           ls -laR
 
       - name: Run build.sh
