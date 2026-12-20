@@ -12,23 +12,26 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: List files before unzip
+      - name: Before unzip list
         run: ls -la
 
       - name: Unzip project
         run: |
           ZIPFILE=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
-          echo "Found zip: $ZIPFILE"
+          echo "ZIP = $ZIPFILE"
           unzip -v "$ZIPFILE"
-          echo "===== After unzip ====="
-          ls -la
+          echo "===== After unzip tree ====="
+          ls -laR
 
-      - name: Run build script
-        working-directory: PlayerApp
-        run: bash scripts/build.sh
+      - name: Locate build.sh and run
+        run: |
+          SH_PATH=$(find . -name "build.sh" -path "*/scripts/build.sh" | head -n 1)
+          echo "Found script: $SH_PATH"
+          chmod +x "$SH_PATH"
+          bash "$SH_PATH"
 
       - name: Upload build output
         uses: actions/upload-artifact@v4
         with:
           name: cxplayer-build
-          path: PlayerApp/build/
+          path: ./build/
