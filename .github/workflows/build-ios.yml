@@ -23,14 +23,9 @@ jobs:
           echo "===== After unzip tree ====="
           ls -laR
 
-      - name: Locate build.sh and run
+      - name: Run build.sh
         run: |
-          SH_PATH=$(find . -name "build.sh" | head -n 1)
-          echo "Found script: $SH_PATH"
-          if [ -z "$SH_PATH" ]; then
-            echo "ERROR: 没有找到任何 build.sh"
-            exit 1
-          fi
+          SH_PATH="./PlayerApp/scripts/build.sh"
           chmod +x "$SH_PATH"
           bash "$SH_PATH"
 
@@ -38,4 +33,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cxplayer-build
-          path: ./build/
+          path: ./PlayerApp/build/
