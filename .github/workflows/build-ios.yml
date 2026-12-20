@@ -25,8 +25,12 @@ jobs:
 
       - name: Locate build.sh and run
         run: |
-          SH_PATH=$(find . -name "build.sh" -path "*/scripts/build.sh" | head -n 1)
+          SH_PATH=$(find . -name "build.sh" | head -n 1)
           echo "Found script: $SH_PATH"
+          if [ -z "$SH_PATH" ]; then
+            echo "ERROR: 没有找到任何 build.sh"
+            exit 1
+          fi
           chmod +x "$SH_PATH"
           bash "$SH_PATH"
 
