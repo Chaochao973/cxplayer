@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -17,11 +17,11 @@ jobs:
       - name: Verify project layout
         run: |
           ls -la
-          ls -la 内置播放器App
-          ls -la 内置播放器App/scripts
+          ls -la "内置播放器App"
+          ls -la "内置播放器App/scripts"
 
       - name: Run build script
-        working-directory: 内置播放器App
+        working-directory: "内置播放器App"
         run: |
           chmod +x scripts/build.sh
           bash scripts/build.sh
@@ -32,5 +32,3 @@ jobs:
           name: cxplayer-build
           path: |
             内置播放器App/build/
-            内置播放器App/*.ipa
-            内置播放器App/build/*.ipa
