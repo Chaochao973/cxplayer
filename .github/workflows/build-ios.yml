@@ -6,21 +6,31 @@ on:
 
 jobs:
   build:
-    runs-on: macos‑13
+    runs-on: macos-14
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Unzip project
-        run: unzip "超幸运-内置音频版-工程.zip"
+        run: unzip -o "超幸运-内置音频版-工程.zip"
+
+      - name: Verify project layout
+        run: |
+          ls -la
+          ls -la 内置播放器App
+          ls -la 内置播放器App/scripts
 
       - name: Run build script
-        run: chmod +x scripts/build.sh && ./scripts/build.sh
+        working-directory: 内置播放器App
+        run: |
+          chmod +x scripts/build.sh
+          bash scripts/build.sh
 
       - name: Upload build output
         uses: actions/upload-artifact@v4
         with:
           name: cxplayer-build
           path: |
-            build/
-            *.ipa
+            内置播放器App/build/
+            内置播放器App/*.ipa
+            内置播放器App/build/*.ipa
