@@ -11,32 +11,20 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        with:
-          lfs: true # 开启 LFS 拉取，如果是 LFS 文件
 
-      - name: Debug list commit and files
+      - name: Unzip source
+        run: unzip -o CXPlayer.zip
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Run build script
         run: |
-          git show --name-only
-          pwd
-          ls -la
+          cd CXPlayer
+          bash scripts/build.sh
 
-      - name: Check zip
-        run: |
-          if [ -f "Project.zip" ]; then
-            echo "✅ Found Project.zip"
-            unzip -o Project.zip
-          else
-            echo "❌ Project.zip missing"
-            exit 1
-          fi
-
-      - name: Run build
-        run: |
-          chmod +x ./PlayerApp/scripts/build.sh
-          bash ./PlayerApp/scripts/build.sh
-
-      - name: Upload artifact
+      - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: cxplayer-build
-          path: ./PlayerApp/build/
+          name: cxplayer-ipa
+          path: CXPlayer/build/CXPlayer.ipa
