@@ -17,9 +17,10 @@ jobs:
 
       - name: Unzip project
         run: |
-          ZIPFILE=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
+          ZIPFILE="./Project.zip"
           echo "ZIP = $ZIPFILE"
-          unzip -v "$ZIPFILE"
+          # -o 覆盖，-d . 解压到当前目录
+          unzip -o "$ZIPFILE" -d .
           echo "===== After unzip tree ====="
           ls -laR
 
