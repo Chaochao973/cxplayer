@@ -12,6 +12,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: List files
+        run: ls -la
+
       - name: Unzip source
         run: unzip -o CXPlayer.zip
 
