@@ -8,17 +8,14 @@ jobs:
   build:
     runs-on: macos-latest
     steps:
+  
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Unzip project
-        run: unzip -o "超幸运-内置音频版-工程.zip"
-
-      - name: Verify project layout
         run: |
-          ls -la
-          ls -la "内置播放器App"
-          ls -la "内置播放器App/scripts"
+          rm -rf "内置播放器App"
+          unzip -o "超幸运-内置音频版-工程.zip"
 
       - name: Run build script
         working-directory: "内置播放器App"
@@ -32,3 +29,4 @@ jobs:
           name: cxplayer-build
           path: |
             内置播放器App/build/
+      
