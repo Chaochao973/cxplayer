@@ -11,32 +11,31 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          lfs: true # 开启 LFS 拉取，如果是 LFS 文件
 
-      - name: Debug list all files
+      - name: Debug list commit and files
         run: |
-          git log --oneline -1
-          echo "=== 全部文件 ==="
-          ls -laR
+          git show --name-only
+          pwd
+          ls -la
 
-      - name: Unzip project
+      - name: Check zip
         run: |
-          ZIPFILE="./Project.zip"
-          echo "ZIPFILE = $ZIPFILE"
-          if [ ! -f "$ZIPFILE" ]; then
-            echo "ERROR: $ZIPFILE 不存在"
+          if [ -f "Project.zip" ]; then
+            echo "✅ Found Project.zip"
+            unzip -o Project.zip
+          else
+            echo "❌ Project.zip missing"
             exit 1
           fi
-          unzip -o "$ZIPFILE" -d .
-          echo "===== 解压后 ====="
-          ls -laR
 
-      - name: Run build.sh
+      - name: Run build
         run: |
-          SH_PATH="./PlayerApp/scripts/build.sh"
-          chmod +x "$SH_PATH"
-          bash "$SH_PATH"
+          chmod +x ./PlayerApp/scripts/build.sh
+          bash ./PlayerApp/scripts/build.sh
 
-      - name: Upload build output
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: cxplayer-build
