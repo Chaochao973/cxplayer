@@ -12,23 +12,21 @@ jobs:
         uses: actions/checkout@v4
 
       - name: List files for debug
-        run: |
-          pwd
-          ls -la
+        run: ls -la
 
       - name: Unzip project
         run: |
-          rm -rf "内置播放器App"
-          unzip -o "超幸运-内置音频版-工程.zip"
+          rm -rf PlayerApp
+          ZIPFILE=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
+          echo "找到压缩包：$ZIPFILE"
+          unzip "$ZIPFILE"
 
       - name: Run build script
-        working-directory: "内置播放器App"
-        run: |
-          chmod +x scripts/build.sh
-          bash scripts/build.sh
+        working-directory: PlayerApp
+        run: bash scripts/build.sh
 
       - name: Upload build output
         uses: actions/upload-artifact@v4
         with:
           name: cxplayer-build
-          path: 内置播放器App/build/
+          path: PlayerApp/build/
