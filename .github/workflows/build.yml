@@ -1,0 +1,56 @@
+            
+name: Build CXPlayer iOS
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 40
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Show all files
+        run: |
+          echo "=== current dir ==="
+          ls -la
+          echo "=== git tracked files ==="
+          git ls-files
+
+      - name: Unzip source
+        run: |
+          ZIPFILE=$(find . -maxdepth 1 -iname "*.zip" | head -n 1)
+          echo "zip: $ZIPFILE"
+          if [ -z "$ZIPFILE" ]; then
+            echo "no zip in this commit"
+            exit 1
+          fi
+          unzip -o "$ZIPFILE"
+          echo "=== after unzip ==="
+          ls -laR
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Run build
+        run: |
+          SH_PATH=$(find . -name "build.sh" | head -n 1)
+          echo "script: $SH_PATH"
+          if [ -z "$SH_PATH" ]; then
+            echo "build.sh not found after unzip"
+            exit 1
+          fi
+          chmod +x "$SH_PATH"
+          cd "$(dirname "$SH_PATH")/.."
+          bash scripts/build.sh
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: cxplayer-ipa
+          path: |
+            **/*.ipa
