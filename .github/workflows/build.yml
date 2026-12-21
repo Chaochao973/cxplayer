@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Show all files
         run: |
@@ -44,12 +44,14 @@ jobs:
             exit 1
           fi
           chmod +x "$SH_PATH"
-          cd "$(dirname "$SH_PATH")/.."
-          bash scripts/build.sh
+          bash "$SH_PATH"
 
       - name: Upload IPA
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cxplayer-ipa
           path: |
             **/*.ipa
+            **/build-full.log
+          if-no-files-found: warn
