@@ -1,14 +1,19 @@
 name: Build CXPlayer iOS
 
+# 手动触发；需要出包时在 Actions 页点「运行工作流」
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
+
+concurrency:
+  group: cxplayer-build
+  cancel-in-progress: true
 
 jobs:
   build:
-    runs-on: macos-latest
-    timeout-minutes: 40
+    # arm64 标准池持续排队失败时，改走 Intel 池（用的人少，更容易分到机器）。
+    # 备选：macos-26-intel / macos-15 / macos-26
+    runs-on: macos-15-intel
+    timeout-minutes: 45
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
