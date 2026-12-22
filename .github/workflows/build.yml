@@ -10,14 +10,14 @@ concurrency:
 
 jobs:
   build:
-    # arm64 标准池（M1/M2）容量大、分到机器快；本工程目标就是 iphoneos arm64，
-    # 在 arm64 runner 上原生编译，无需走 Intel 交叉/Rosetta。
-    # 备选标签：macos-26（更新镜像）、macos-latest；Intel 池实例少、易排队，勿用。
-    runs-on: macos-15
+    # 历史两次成功出包均在 Intel 池跑通（4–8 分钟）；工程目标 iphoneos arm64，
+    # xcodebuild 在 Intel runner 上交叉编译可出包（有实证）。arm64 池本次排队未分到机器。
+    # 备选标签：macos-26-intel / macos-15 / macos-latest。
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Show all files
         run: |
