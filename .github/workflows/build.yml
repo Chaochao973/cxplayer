@@ -1,7 +1,9 @@
 name: Build CXPlayer iOS
 
-# 手动触发；需要出包时在 Actions 页点「运行工作流」
+# 推送 main 自动构建；也可在 Actions 页手动「运行工作流」
 on:
+  push:
+    branches: [ main ]
   workflow_dispatch:
 
 concurrency:
