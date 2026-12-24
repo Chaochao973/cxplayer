@@ -15,7 +15,7 @@ jobs:
     # web2.9.48 出包：macos-15-intel 池排队 15 分钟分不到机器被取消，
     # 改用 macos-15（arm64）池；工程编译目标 iphoneos arm64，arm64 机器原生编译即可。
     # 备选标签：macos-latest / macos-15-intel / macos-26-intel。
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - name: Checkout code
