@@ -12,10 +12,10 @@ concurrency:
 
 jobs:
   build:
-    # 历史两次成功出包均在 Intel 池跑通（4–8 分钟）；工程目标 iphoneos arm64，
-    # xcodebuild 在 Intel runner 上交叉编译可出包（有实证）。arm64 池本次排队未分到机器。
-    # 备选标签：macos-26-intel / macos-15 / macos-latest。
-    runs-on: macos-15-intel
+    # web2.9.48 出包：macos-15-intel 池排队 15 分钟分不到机器被取消，
+    # 改用 macos-15（arm64）池；工程编译目标 iphoneos arm64，arm64 机器原生编译即可。
+    # 备选标签：macos-latest / macos-15-intel / macos-26-intel。
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - name: Checkout code
