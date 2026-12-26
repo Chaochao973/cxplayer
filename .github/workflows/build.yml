@@ -40,7 +40,13 @@ jobs:
           ls -laR
 
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: |
+          # 直连 GitHub Release 下载预编译二进制（几秒完成），避免 brew 卡住几十分钟
+          curl -fsSL --retry 3 -m 120 -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+          unzip -q -o /tmp/xcodegen.zip -d /tmp/xg
+          chmod +x /tmp/xg/xcodegen/bin/xcodegen
+          echo "/tmp/xg/xcodegen/bin" >> "$GITHUB_PATH"
+          /tmp/xg/xcodegen/bin/xcodegen --version
 
       - name: Run build
         run: |
