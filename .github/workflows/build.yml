@@ -12,9 +12,12 @@ concurrency:
 
 jobs:
   build:
-    # 工程编译目标 iphoneos arm64，Intel runner 交叉编译可出包（12/21–12/23 历史成功均在 Intel 池）。
-    # 备选标签：macos-15-intel / macos-26-intel / macos-15(arm64) / macos-latest。
-    runs-on: macos-15-intel
+    # 同时排 Intel 和 arm64 两个池子，谁先被分配谁编译，缓解单池排队 15 分钟被取消。
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15-intel, macos-15]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     steps:
       - name: Checkout code
@@ -63,7 +66,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cxplayer-ipa
+          name: cxplayer-ipa-${{ matrix.runner }}
           path: |
             **/*.ipa
             **/build-full.log
